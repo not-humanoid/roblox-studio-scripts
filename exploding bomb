@@ -1,0 +1,57 @@
+local bombsphere = script.Parent
+
+local debounce = false
+
+local function explofunc()
+
+	print("explosion starting")
+
+	exploinst = Instance.new("Explosion")
+
+	exploinst.Position = bombsphere.Position
+
+	exploinst.BlastRadius = 10
+
+	exploinst.BlastPressure = 100000
+
+	exploinst.Parent = workspace
+
+	bombsphere:Destroy()
+
+end
+
+local function onTouched(hit)
+
+	local victim = hit.Parent:FindFirstChild("Humanoid")
+
+	if debounce == false and victim then
+
+		debounce = true
+
+		print("function started")
+
+		for i = 1, 0, -1 do
+
+			bombsphere.Color = Color3.new(0.929412, 0, 0.0156863)
+
+			wait(0.9)
+
+			bombsphere.Color = Color3.new(0.101961, 0.0431373, 0.0431373)
+
+			print("test")
+
+			wait(0.9)
+
+		end
+
+		print("BOOM!")
+
+		explofunc()
+
+		debounce = false
+
+	end
+
+end
+
+bombsphere.Touched:Connect(onTouched) 
